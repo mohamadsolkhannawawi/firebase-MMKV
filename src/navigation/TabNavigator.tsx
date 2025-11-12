@@ -1,0 +1,60 @@
+import React from 'react';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+// @ts-ignore: No declaration file for 'react-native-vector-icons/MaterialCommunityIcons'
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+
+import HomeScreen from '@screens/main/HomeScreen';
+import MahasiswaScreen from '@screens/main/MahasiswaScreen';
+import ProfileScreen from '@screens/main/ProfileScreen';
+import { COLORS } from '@constants/colors';
+
+const Tab = createBottomTabNavigator();
+
+// Define icon renderers and options at module scope so they are not recreated each render
+const HomeOptions = {
+  tabBarIcon: ({ focused, color, size }: { focused: boolean; color: string; size: number }) => (
+    <Icon name={focused ? 'home' : 'home-outline'} size={size} color={color} />
+  ),
+};
+
+const MahasiswaOptions = {
+  tabBarIcon: ({ focused, color, size }: { focused: boolean; color: string; size: number }) => (
+    <Icon name={focused ? 'school' : 'school-outline'} size={size} color={color} />
+  ),
+};
+
+const ProfileOptions = {
+  tabBarIcon: ({ focused, color, size }: { focused: boolean; color: string; size: number }) => (
+    <Icon name={focused ? 'account-circle' : 'account-circle-outline'} size={size} color={color} />
+  ),
+};
+
+const commonScreenOptions = {
+  headerShown: false,
+  tabBarActiveTintColor: COLORS.primary,
+  tabBarInactiveTintColor: 'gray',
+  tabBarStyle: {
+    backgroundColor: COLORS.background,
+    borderTopWidth: 0,
+    elevation: 10,
+  },
+  tabBarLabelStyle: {
+    fontSize: 12,
+    paddingBottom: 5,
+  },
+  tabBarItemStyle: {
+    paddingVertical: 5,
+  },
+};
+
+const TabNavigator = () => {
+  return (
+    <Tab.Navigator screenOptions={commonScreenOptions}>
+      <Tab.Screen name="Home" component={HomeScreen} options={HomeOptions} />
+      <Tab.Screen name="Data Mahasiswa" component={MahasiswaScreen} options={MahasiswaOptions} />
+      <Tab.Screen name="Profile" component={ProfileScreen} options={ProfileOptions} />
+    </Tab.Navigator>
+  );
+};
+
+export default TabNavigator;
