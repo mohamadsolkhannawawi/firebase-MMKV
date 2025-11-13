@@ -1,79 +1,51 @@
-// Dynamic import + fallback for environments where the native MMKV module is not
-// available (e.g. web, some test runners, or when native module isn't linked).
-let storage: any = undefined;
-const USER_SESSION_KEY = 'user_session';
+import { createMMKV } from 'react-native-mmkv';
 
-try {
-  // Use require to avoid static import evaluation at module load time
-  // which caused runtime errors when native module wasn't available.
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const mmkvModule = require('react-native-mmkv');
-  // The module may export MMKV as a named export or default; try to handle both.
-  const MMKVConstructor = mmkvModule?.MMKV ?? mmkvModule?.default ?? mmkvModule;
-  if (typeof MMKVConstructor === 'function') {
-    storage = new MMKVConstructor();
-    console.log('[MMKV] Initialized native MMKV storage.');
-  } else {
-    throw new Error('MMKV constructor not found');
-  }
-} catch (err) {
-  // Fallback to an in-memory Map-based storage to avoid crashes during render.
-  // This ensures the app can still run (useful for debugging, web, or tests).
-  console.warn(
-    '[MMKV] Native MMKV not available, using in-memory fallback.',
-    (err as any)?.message ?? err,
-  );
-  const map = new Map<string, string>();
-  storage = {
-    set: (k: string, v: string) => map.set(k, v),
-    getString: (k: string) => (map.has(k) ? (map.get(k) as string) : undefined),
-    delete: (k: string) => map.delete(k),
-  };
-}
+export const storage = createMMKV();
+
+// Key used to persist the authenticated user session
+export const USER_SESSION_KEY = 'user_session';
 
 /**
- * Menyimpan data sesi pengguna ke storage (MMKV atau fallback).
- * @param user Objek pengguna untuk disimpan.
+ * Persist a user session object to MMKV as JSON.
+ * This function deliberately does NOT fall back to any in-memory
+ * mechanism or AsyncStorage — it writes only to MMKV to ensure
+ * persistence survives app restarts and only disappears on app
+ * uninstall or explicit clear by the user (logout/clear data).
  */
-export const saveUserSession = (user: object) => {
+export const saveUserSession = (session: any): void => {
   try {
-    console.log('[MMKV] Menyimpan sesi pengguna...');
-    storage.set(USER_SESSION_KEY, JSON.stringify(user));
-    console.log('[MMKV] Sesi pengguna berhasil disimpan.');
-  } catch (error) {
-    console.error('[MMKV] Gagal menyimpan sesi pengguna:', error);
+    storage.set(USER_SESSION_KEY, JSON.stringify(session));
+    console.log('[MMKV] Session saved to MMKV.');
+  } catch (err) {
+    console.error('[MMKV] Failed to save session:', err);
   }
 };
 
 /**
- * Memuat data sesi pengguna dari storage.
- * @returns Objek pengguna atau null jika tidak ditemukan.
+ * Load the persisted user session from MMKV. Returns parsed object or null.
  */
-export const loadUserSession = () => {
+export const loadUserSession = (): any | null => {
   try {
-    console.log('[MMKV] Mengambil sesi pengguna dari Local Storage...');
-    const session = storage.getString(USER_SESSION_KEY);
-    if (session) {
-      console.log('[MMKV] Akses data dari Local Storage berhasil.');
-      return JSON.parse(session);
-    }
-    console.log('[MMKV] Tidak ada sesi pengguna yang ditemukan.');
-    return null;
-  } catch (error) {
-    console.error('[MMKV] Gagal memuat sesi pengguna:', error);
+    const raw = storage.getString(USER_SESSION_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (err) {
+    console.error('[MMKV] Failed to load session:', err);
     return null;
   }
 };
 
 /**
- * Menghapus data sesi pengguna dari storage.
+ * Remove the persisted user session from MMKV.
  */
-export const clearUserSession = () => {
+export const clearUserSession = (): void => {
   try {
-    console.log('[MMKV] Menghapus sesi pengguna dari Local Storage...');
-    storage.delete(USER_SESSION_KEY);
-    console.log('[MMKV] Sesi pengguna berhasil dihapus.');
-  } catch (error) {
-    console.error('[MMKV] Gagal menghapus sesi pengguna:', error);
+    // Some versions of the MMKV typings may not include `delete` as a member
+    // so we call it through `any` to ensure runtime removal works while
+    // keeping TypeScript happy. This is still strictly MMKV — no fallback.
+    (storage as any).delete(USER_SESSION_KEY);
+    console.log('[MMKV] Session cleared from MMKV.');
+  } catch (err) {
+    console.error('[MMKV] Failed to clear session:', err);
   }
 };

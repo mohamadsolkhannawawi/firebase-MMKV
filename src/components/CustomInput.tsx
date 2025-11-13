@@ -6,8 +6,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-// @ts-ignore: No declaration file for 'react-native-vector-icons/MaterialCommunityIcons'
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from 'react-native-vector-icons/Ionicons';
 import { COLORS } from '@constants/colors';
 
 interface CustomInputProps {
@@ -62,7 +61,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
             onPress={() => setIsPasswordVisible(!isPasswordVisible)}
           >
             <Icon
-              name={isPasswordVisible ? 'eye-off' : 'eye'}
+              name={isPasswordVisible ? 'eye-off-outline' : 'eye-outline'}
               size={22}
               color={COLORS.accent}
             />

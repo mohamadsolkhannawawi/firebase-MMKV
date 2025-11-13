@@ -99,7 +99,7 @@ const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
           }) => (
             <View style={styles.form}>
               <CustomInput
-                iconName="email-outline"
+                iconName="mail-outline"
                 placeholder="Email"
                 onChangeText={handleChange('email')}
                 onBlur={handleBlur('email')}
@@ -108,7 +108,7 @@ const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 touched={touched.email}
               />
               <CustomInput
-                iconName="lock-outline"
+                iconName="lock-closed-outline"
                 placeholder="Password"
                 onChangeText={handleChange('password')}
                 onBlur={handleBlur('password')}

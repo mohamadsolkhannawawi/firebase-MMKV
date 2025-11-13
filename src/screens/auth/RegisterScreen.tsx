@@ -117,7 +117,7 @@ const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
           }) => (
             <View style={styles.form}>
               <CustomInput
-                iconName="account-outline"
+                iconName="person-outline"
                 placeholder="Nama Lengkap"
                 onChangeText={handleChange('fullName')}
                 onBlur={handleBlur('fullName')}
@@ -126,7 +126,7 @@ const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 touched={touched.fullName}
               />
               <CustomInput
-                iconName="at"
+                iconName="at-outline"
                 placeholder="Username"
                 onChangeText={handleChange('username')}
                 onBlur={handleBlur('username')}
@@ -135,7 +135,7 @@ const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 touched={touched.username}
               />
               <CustomInput
-                iconName="email-outline"
+                iconName="mail-outline"
                 placeholder="Email"
                 onChangeText={handleChange('email')}
                 onBlur={handleBlur('email')}
@@ -144,7 +144,7 @@ const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 touched={touched.email}
               />
               <CustomInput
-                iconName="lock-outline"
+                iconName="lock-closed-outline"
                 placeholder="Password"
                 onChangeText={handleChange('password')}
                 onBlur={handleBlur('password')}
@@ -154,7 +154,7 @@ const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 secureTextEntry
               />
               <CustomInput
-                iconName="lock-check-outline"
+                iconName="lock-closed-outline"
                 placeholder="Konfirmasi Password"
                 onChangeText={handleChange('confirmPassword')}
                 onBlur={handleBlur('confirmPassword')}

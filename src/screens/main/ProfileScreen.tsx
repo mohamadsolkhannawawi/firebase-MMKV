@@ -5,7 +5,7 @@ import { useAuth } from '@context/AuthContext';
 import { clearUserSession } from '@services/MMKVStorage';
 import StyledButton from '@components/StyledButton';
 import { COLORS } from '@constants/colors';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from 'react-native-vector-icons/Ionicons';
 
 const InfoRow: React.FC<{
   icon: string;
@@ -44,12 +44,12 @@ const ProfileScreen: React.FC = () => {
         <Text style={styles.title}>Profil Pengguna</Text>
         <View style={styles.card}>
           <InfoRow
-            icon="account-circle-outline"
+            icon="person-outline"
             label="Nama Lengkap"
             value={user?.fullName}
           />
-          <InfoRow icon="at" label="Username" value={user?.username} />
-          <InfoRow icon="email-outline" label="Email" value={user?.email} />
+          <InfoRow icon="at-outline" label="Username" value={user?.username} />
+          <InfoRow icon="mail-outline" label="Email" value={user?.email} />
         </View>
         <Text style={styles.explanation}>
           Hi, {user?.username}, tombol berikut adalah tombol untuk keluar dari
