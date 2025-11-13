@@ -84,13 +84,14 @@ const commonScreenOptions = {
     backgroundColor: COLORS.background,
     borderTopWidth: 0,
     elevation: 10,
+    paddingBottom: 5,
   },
   tabBarLabelStyle: {
     fontSize: 12,
-    paddingBottom: 5,
+    paddingBottom: 10,
   },
   tabBarItemStyle: {
-    paddingVertical: 5,
+    paddingVertical: 1,
   },
 };
 

@@ -100,6 +100,7 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
     textAlign: 'center',
     marginBottom: 10,
+    marginTop: 20,
   },
   greeting: {
     fontSize: 16,
