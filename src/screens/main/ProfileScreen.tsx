@@ -27,13 +27,31 @@ const ProfileScreen: React.FC = () => {
   const handleLogout = async () => {
     console.log('[Profile] Memulai proses logout...');
     try {
-      await auth().signOut();
-      console.log('[Profile] User berhasil logout dari Firebase.');
+      const current = auth().currentUser;
+      if (current) {
+        await auth().signOut();
+        console.log('[Profile] User berhasil logout dari Firebase.');
+      } else {
+        // No current user in Firebase but we still want to clear local session
+        console.log(
+          '[Profile] No Firebase current user; clearing local session only.',
+        );
+      }
+
+      // Clear local session in MMKV and update app state regardless of Firebase state
       clearUserSession(); // Hapus sesi dari MMKV
       setUser(null); // Update state global
-      console.log('[Profile] Logout selesai.');
+      console.log('[Profile] Logout finished (local session cleared).');
     } catch (error) {
-      console.error('[Profile] Gagal melakukan logout:', error);
+      console.error('[Profile] Gagal melakukan llogout:', error);
+      // If there's no current user according to Firebase, treat logout as successful
+      // from the app's perspective and still clear the local session.
+      if ((error as any)?.code === 'auth/no-current-user') {
+        clearUserSession();
+        setUser(null);
+        return;
+      }
+
       Alert.alert('Logout Gagal', (error as any)?.message ?? String(error));
     }
   };
@@ -58,7 +76,7 @@ const ProfileScreen: React.FC = () => {
         <StyledButton
           title="Logout"
           onPress={handleLogout}
-          style={{ backgroundColor: '#E74C3C' }}
+          style={styles.logoutButton}
         />
       </View>
     </SafeAreaView>
@@ -101,6 +119,9 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     textAlign: 'center',
     marginBottom: 15,
+  },
+  logoutButton: {
+    backgroundColor: '#E74C3C',
   },
 });
 

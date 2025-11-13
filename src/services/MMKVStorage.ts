@@ -40,10 +40,28 @@ export const loadUserSession = (): any | null => {
  */
 export const clearUserSession = (): void => {
   try {
-    // Some versions of the MMKV typings may not include `delete` as a member
-    // so we call it through `any` to ensure runtime removal works while
-    // keeping TypeScript happy. This is still strictly MMKV — no fallback.
-    (storage as any).delete(USER_SESSION_KEY);
+    // Some runtimes / versions expose different removal APIs on MMKV.
+    // Try the most common ones and remain strictly MMKV-only (no in-memory fallback).
+    const mmkv: any = storage;
+    if (typeof mmkv.delete === 'function') {
+      mmkv.delete(USER_SESSION_KEY);
+    } else if (typeof mmkv.remove === 'function') {
+      mmkv.remove(USER_SESSION_KEY);
+    } else if (typeof mmkv.removeItem === 'function') {
+      mmkv.removeItem(USER_SESSION_KEY);
+    } else if (typeof mmkv.set === 'function') {
+      // As a last-resort use MMKV to overwrite the key with an empty string
+      // so loadUserSession() will see no usable JSON and return null. This
+      // keeps behavior in MMKV only and avoids throwing when the remove API
+      // isn't present on the runtime object.
+      mmkv.set(USER_SESSION_KEY, '');
+    } else {
+      // If none of the above exist, log a helpful message but do not fallback
+      // to an in-memory store — we must keep persistence semantics intact.
+      console.warn(
+        '[MMKV] No removal API available on storage; cannot clear session.',
+      );
+    }
     console.log('[MMKV] Session cleared from MMKV.');
   } catch (err) {
     console.error('[MMKV] Failed to clear session:', err);
