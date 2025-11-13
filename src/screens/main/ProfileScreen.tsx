@@ -5,7 +5,7 @@ import { useAuth } from '@context/AuthContext';
 import { clearUserSession } from '@services/MMKVStorage';
 import StyledButton from '@components/StyledButton';
 import { COLORS } from '@constants/colors';
-import Icon from 'react-native-vector-icons/Ionicons';
+import AppIcon from '@components/AppIcon';
 
 const InfoRow: React.FC<{
   icon: string;
@@ -13,7 +13,12 @@ const InfoRow: React.FC<{
   value?: string | null;
 }> = ({ icon, label, value }) => (
   <View style={styles.infoRow}>
-    <Icon name={icon} size={24} color={COLORS.accent} style={styles.infoIcon} />
+    <AppIcon
+      name={icon}
+      size={24}
+      color={COLORS.accent}
+      accessibilityLabel={`${label} icon`}
+    />
     <View>
       <Text style={styles.infoLabel}>{label}</Text>
       <Text style={styles.infoValue}>{value}</Text>

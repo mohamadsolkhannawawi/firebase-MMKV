@@ -6,7 +6,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import AppIcon from './AppIcon';
 import { COLORS } from '@constants/colors';
 
 interface CustomInputProps {
@@ -40,11 +40,11 @@ const CustomInput: React.FC<CustomInputProps> = ({
       <View
         style={[styles.inputContainer, hasError ? styles.inputError : null]}
       >
-        <Icon
+        <AppIcon
           name={iconName}
           size={22}
           color={hasError ? 'red' : COLORS.accent}
-          style={styles.icon}
+          accessibilityLabel={placeholder + ' icon'}
         />
         <TextInput
           style={styles.input}
@@ -60,10 +60,13 @@ const CustomInput: React.FC<CustomInputProps> = ({
           <TouchableOpacity
             onPress={() => setIsPasswordVisible(!isPasswordVisible)}
           >
-            <Icon
+            <AppIcon
               name={isPasswordVisible ? 'eye-off-outline' : 'eye-outline'}
               size={22}
               color={COLORS.accent}
+              accessibilityLabel={
+                isPasswordVisible ? 'hide password' : 'show password'
+              }
             />
           </TouchableOpacity>
         )}

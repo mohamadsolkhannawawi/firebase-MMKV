@@ -1,6 +1,6 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Icon from 'react-native-vector-icons/Ionicons';
+import AppIcon from '@components/AppIcon';
 
 import HomeScreen from '@screens/main/HomeScreen';
 import MahasiswaScreen from '@screens/main/MahasiswaScreen';
@@ -21,7 +21,14 @@ const HomeOptions = {
     size: number;
   }) => {
     const iconName = focused ? 'home' : 'home-outline';
-    return <Icon name={iconName} size={size} color={color} />;
+    return (
+      <AppIcon
+        name={iconName}
+        size={size}
+        color={color}
+        accessibilityLabel="Home tab"
+      />
+    );
   },
 };
 
@@ -36,7 +43,14 @@ const MahasiswaOptions = {
     size: number;
   }) => {
     const iconName = focused ? 'school' : 'school-outline';
-    return <Icon name={iconName} size={size} color={color} />;
+    return (
+      <AppIcon
+        name={iconName}
+        size={size}
+        color={color}
+        accessibilityLabel="Data Mahasiswa tab"
+      />
+    );
   },
 };
 
@@ -51,7 +65,14 @@ const ProfileOptions = {
     size: number;
   }) => {
     const iconName = focused ? 'person-circle' : 'person-circle-outline';
-    return <Icon name={iconName} size={size} color={color} />;
+    return (
+      <AppIcon
+        name={iconName}
+        size={size}
+        color={color}
+        accessibilityLabel="Profile tab"
+      />
+    );
   },
 };
 

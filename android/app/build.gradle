@@ -118,3 +118,8 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// Copy vector icon fonts from node_modules into the app assets during Gradle build.
+// This ensures react-native-vector-icons fonts are bundled on Android even if
+// the project's assets folder is empty.
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
