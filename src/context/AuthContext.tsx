@@ -9,15 +9,13 @@ import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
 import { storage } from '@services/MMKVStorage';
 
-// Define a minimal user shape used across the app. We avoid depending on the
-// full Firebase types here because parts of the app build session objects from
-// a combination of auth and Firestore data (so some fields are optional).
+// Mendefinisikan user tipe untuk konteks otentikasi
 export interface AuthUser {
   uid: string;
   email?: string | null;
   fullName?: string;
   username?: string;
-  // allow additional properties (e.g. from auth().toJSON())
+  // Properti tambahan sesuai kebutuhan aplikasi
   [key: string]: any;
 }
 
@@ -38,7 +36,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
   useEffect(() => {
     const init = async () => {
       try {
-        // 1) Prefer Firebase auth current user if available (token persisted by Firebase SDK)
+        // 1) Utamakan pengguna saat ini dari Firebase auth jika tersedia (token disimpan oleh Firebase SDK)
         const current = auth().currentUser;
         if (current) {
           console.log('[Auth] Firebase currentUser found. Fetching profile...');
@@ -52,7 +50,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
           return;
         }
 
-        // 2) If no firebase user, try to load session from MMKV
+        // 2) Jika tidak ada pengguna firebase, coba muat sesi dari MMKV
         const sessionString = storage.getString('user_session');
         const mmkvSession = sessionString
           ? (JSON.parse(sessionString) as AuthUser)

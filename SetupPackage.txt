@@ -1,0 +1,31 @@
+TUGAS:
+1. Implementasikan Firebase Authentication simpan informasi login menggunakan  MMKV
+
+2. Buat database di Firebase Firestore tentang data mahasiswa.
+
+3. Fetch data mahasiswa dari Firebase Firestore, tampilkan di View React Native.
+
+Installasi Package yang digunakan:
+
+1. Firebase (Autentikasi & Database)
+# Untuk koneksi ke Firebase, Autentikasi (Login/Register), dan Database Firestore.
+
+npm install @react-native-firebase/app @react-native-firebase/auth @react-native-firebase/firestore
+
+2. Penyimpanan Lokal (MMKV)
+# Untuk menyimpan data sesi login secara lokal dengan cepat.
+
+npm install react-native-mmkv react-native-nitro-modules
+
+3. Sistem Navigasi
+# Untuk berpindah-pindah layar (Stack, Tabs) dan memastikan layout aman (tidak kena notch).
+
+npm install @react-navigation/native @react-navigation/native-stack @react-navigation/bottom-tabs react-native-safe-area-context react-native-screens
+
+4. Form & Validasi
+# Untuk mengelola input form (email/password) dan memvalidasi datanya.
+npm install formik yup
+
+5. Ikon
+# Untuk menampilkan ikon di dalam aplikasi.
+npm install react-native-vector-icons

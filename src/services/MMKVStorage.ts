@@ -2,16 +2,11 @@ import { createMMKV } from 'react-native-mmkv';
 
 export const storage = createMMKV();
 
-// Key used to persist the authenticated user session
+// Key yang digunakan untuk menyimpan sesi pengguna yang terotentikasi
 export const USER_SESSION_KEY = 'user_session';
 
-/**
- * Persist a user session object to MMKV as JSON.
- * This function deliberately does NOT fall back to any in-memory
- * mechanism or AsyncStorage — it writes only to MMKV to ensure
- * persistence survives app restarts and only disappears on app
- * uninstall or explicit clear by the user (logout/clear data).
- */
+
+// Simpan objek sesi pengguna ke MMKV sebagai JSON.
 export const saveUserSession = (session: any): void => {
   try {
     storage.set(USER_SESSION_KEY, JSON.stringify(session));
@@ -21,9 +16,8 @@ export const saveUserSession = (session: any): void => {
   }
 };
 
-/**
- * Load the persisted user session from MMKV. Returns parsed object or null.
- */
+// Muat sesi pengguna yang dipersistenkan dari MMKV. 
+// Mengembalikan objek yang sudah di-parse atau null.
 export const loadUserSession = (): any | null => {
   try {
     const raw = storage.getString(USER_SESSION_KEY);
@@ -35,13 +29,10 @@ export const loadUserSession = (): any | null => {
   }
 };
 
-/**
- * Remove the persisted user session from MMKV.
- */
+// Hapus sesi pengguna yang dipersistenkan dari MMKV.
 export const clearUserSession = (): void => {
   try {
-    // Some runtimes / versions expose different removal APIs on MMKV.
-    // Try the most common ones and remain strictly MMKV-only (no in-memory fallback).
+    // Pengecekan berbagai API penghapusan yang mungkin tersedia pada runtime MMKV.
     const mmkv: any = storage;
     if (typeof mmkv.delete === 'function') {
       mmkv.delete(USER_SESSION_KEY);
@@ -50,14 +41,10 @@ export const clearUserSession = (): void => {
     } else if (typeof mmkv.removeItem === 'function') {
       mmkv.removeItem(USER_SESSION_KEY);
     } else if (typeof mmkv.set === 'function') {
-      // As a last-resort use MMKV to overwrite the key with an empty string
-      // so loadUserSession() will see no usable JSON and return null. This
-      // keeps behavior in MMKV only and avoids throwing when the remove API
-      // isn't present on the runtime object.
+      // Cara terakhir, gunakan MMKV untuk menimpa key dengan string kosong
       mmkv.set(USER_SESSION_KEY, '');
     } else {
-      // If none of the above exist, log a helpful message but do not fallback
-      // to an in-memory store — we must keep persistence semantics intact.
+      // Jika tidak ada yang di atas, log pesan untuk memberikan informasi
       console.warn(
         '[MMKV] No removal API available on storage; cannot clear session.',
       );

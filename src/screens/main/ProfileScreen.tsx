@@ -37,20 +37,20 @@ const ProfileScreen: React.FC = () => {
         await auth().signOut();
         console.log('[Profile] User berhasil logout dari Firebase.');
       } else {
-        // No current user in Firebase but we still want to clear local session
+        // Tidak ada pengguna saat ini di Firebase tetapi kita tetap ingin membersihkan sesi lokal
         console.log(
           '[Profile] No Firebase current user; clearing local session only.',
         );
       }
 
-      // Clear local session in MMKV and update app state regardless of Firebase state
+      // Hapus sesi lokal di MMKV dan perbarui state aplikasi
       clearUserSession(); // Hapus sesi dari MMKV
       setUser(null); // Update state global
       console.log('[Profile] Logout finished (local session cleared).');
     } catch (error) {
       console.error('[Profile] Gagal melakukan llogout:', error);
-      // If there's no current user according to Firebase, treat logout as successful
-      // from the app's perspective and still clear the local session.
+      // Jika tidak ada pengguna saat ini menurut Firebase, anggap logout berhasil
+      // bersihkan sesi lokal.
       if ((error as any)?.code === 'auth/no-current-user') {
         clearUserSession();
         setUser(null);

@@ -9,7 +9,7 @@ import { COLORS } from '@constants/colors';
 
 const Tab = createBottomTabNavigator();
 
-// Define icon renderers and options at module scope so they are not recreated each render
+// Mendefinisikan renderer ikon dan opsi di lingkup modul agar tidak dibuat ulang setiap render
 const HomeOptions = {
   tabBarIcon: ({
     focused,
