@@ -9,18 +9,25 @@ const HomeScreen = () => {
   const { user } = useAuth();
 
   const testMMKVAccess = () => {
-    console.log('[Home] Memulai tes akses MMKV secara manual...');
-    const session = loadUserSession();
-    if (session) {
-      Alert.alert(
-        'Akses Berhasil',
-        `Data untuk user ${session.username} berhasil diakses dari Local Storage. Cek terminal untuk log detail.`,
-      );
-    } else {
-      Alert.alert(
-        'Akses Gagal',
-        'Tidak ada data sesi yang ditemukan di Local Storage.',
-      );
+    try {
+      console.log('[Home] Memulai tes akses MMKV secara manual...');
+      const session = loadUserSession();
+      if (session) {
+        console.log('[Home] Sesi ditemukan di MMKV:', session);
+        Alert.alert(
+          'Akses Berhasil',
+          `Data untuk user ${session.username} berhasil diakses dari Local Storage.`,
+        );
+      } else {
+        console.log('[Home] Tidak ada sesi yang ditemukan di MMKV.');
+        Alert.alert(
+          'Akses Gagal',
+          'Tidak ada data sesi yang ditemukan di Local Storage.',
+        );
+      }
+    } catch (error) {
+      console.error('[Home] Gagal mengakses MMKV:', error);
+      Alert.alert('Error', 'Terjadi kesalahan saat membaca data lokal.');
     }
   };
 
