@@ -1,97 +1,121 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+﻿# Tugas: React Native + Firebase + MMKV
 
-# Getting Started
+Dokumen ini menjelaskan singkat mengenai tugas, struktur proyek, dan langkah menjalankan aplikasi.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Tentang tugas
 
-## Step 1: Start Metro
+Proyek ini adalah tugas React Native yang menggabungkan integrasi Firebase (mis. Auth, Firestore) dan penyimpanan lokal performa tinggi menggunakan `react-native-mmkv`.
+Tujuan utama:
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- Menyambungkan aplikasi ke Firebase (Autentikasi dan database).
+- Mengimplementasikan layanan penyimpanan lokal berbasis MMKV (`MMKVStorage`).
+- Menyediakan struktur aplikasi sederhana: layar login, register, home, mahasiswa, dan profil.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Dokumen ini menjelaskan tujuan tugas, struktur proyek, dan langkah menjalankan (run) aplikasi di lingkungan pengembangan.
 
-```sh
-# Using npm
-npm start
+## Struktur Proyek (ringkas)
 
-# OR using Yarn
-yarn start
+Berikut adalah struktur file/folder penting di root proyek:
+
+- `App.tsx` : Entry point aplikasi.
+- `src/` : Semua kode TypeScript/React.
+  - `assets/` : Aset statis (font, gambar).
+  - `components/` : Komponen UI yang dapat digunakan ulang.
+  - `context/` : Context API, mis. `AuthContext`.
+  - `navigation/` : Navigasi aplikasi (`AppNavigator`, `TabNavigator`).
+  - `screens/` : Layar aplikasi (auth dan main flows).
+  - `services/` : Service untuk integrasi, termasuk `MMKVStorage.ts`.
+  - `utils/` : Utilitas (validasi, helper).
+- `android/`, `ios/` : Kode native untuk masing-masing platform.
+- `rnconfig.json` : Konfigurasi CLI React Native (autolinking/path).
+- `package.json`, `package-lock.json` : Daftar dependensi dan lockfile.
+
+Contoh file penting: `src/screens/main/HomeScreen.tsx`, `src/services/MMKVStorage.ts`.
+
+## Prasyarat
+
+Sebelum menjalankan proyek, pastikan:
+
+- Node.js (LTS) dan npm terinstal.
+- Java JDK dan Android SDK tersedia (untuk Android).
+- Android emulator atau perangkat dengan USB debugging aktif.
+- (Untuk iOS) Xcode dan CocoaPods pada macOS.
+- `adb` tersedia pada `PATH` untuk instalasi ke device/emulator.
+
+Gunakan `npx react-native doctor` untuk memeriksa environment.
+
+## Langkah menjalankan (Android)
+
+1. Pastikan berada di direktori root proyek.
+
+```powershell
+npm install
 ```
 
-## Step 2: Build and run your app
+2. Bersihkan dan jalankan Metro (opsional tapi direkomendasikan):
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```powershell
+npx react-native start --reset-cache
 ```
 
-### iOS
+3. Di terminal lain, jalankan build dan pasang ke perangkat/emulator:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+```powershell
+npx react-native run-android
+```
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+4. Jika muncul prompt instal di perangkat/emulator, terima instalasinya. Jika instal dibatalkan manual, Anda akan melihat error `INSTALL_FAILED_USER_RESTRICTED`; terima prompt lalu jalankan ulang perintah.
 
-```sh
+Catatan: jika proyek dipindahkan ke folder baru, periksa `rnconfig.json`pastikan tidak ada path absolut yang menunjuk ke lokasi lama. Jika ada, ubah menjadi path relatif atau perbarui ke lokasi baru.
+
+## Langkah menjalankan (iOS)
+
+> Hanya untuk macOS
+
+```bash
+npm install
+cd ios
+# jika menggunakan bundler:
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
 bundle exec pod install
+cd ..
+
+npx react-native run-ios
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## Tips saat memindahkan folder proyek
 
-```sh
-# Using npm
-npm run ios
+Jika Anda memindahkan folder proyek (rename/move):
 
-# OR using Yarn
-yarn ios
+- Periksa `rnconfig.json` untuk path absolut dan perbarui jika perlu.
+- Hapus `node_modules` dan `package-lock.json` lalu jalankan `npm install` ulang:
+
+```powershell
+Remove-Item -Recurse -Force node_modules
+Remove-Item package-lock.json -ErrorAction SilentlyContinue
+npm install
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+- Jalankan ulang Metro dengan `--reset-cache`.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Troubleshooting umum
 
-## Step 3: Modify your app
+- Port 8081 sudah dipakai: hentikan proses Node atau ubah port Metro.
+- Path lama di `rnconfig.json`: edit file tersebut dan perbarui path.
+- `INSTALL_FAILED_USER_RESTRICTED`: terima prompt instal di perangkat/emulator.
+- Jika build native gagal, coba bersihkan `android/.gradle` dan rebuild.
 
-Now that you have successfully run the app, let's make changes!
+Perintah bantuan untuk diagnosa cepat:
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+```powershell
+npx react-native doctor
+npx react-native start --reset-cache
+npx react-native run-android --variant=debug
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Referensi
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- React Native: https://reactnative.dev
+- react-native-mmkv: lihat repositori resmi atau `node_modules/react-native-mmkv`
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
