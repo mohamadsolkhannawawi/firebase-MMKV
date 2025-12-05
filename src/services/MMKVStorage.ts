@@ -5,7 +5,6 @@ export const storage = createMMKV();
 // Key yang digunakan untuk menyimpan sesi pengguna yang terotentikasi
 export const USER_SESSION_KEY = 'user_session';
 
-
 // Simpan objek sesi pengguna ke MMKV sebagai JSON.
 export const saveUserSession = (session: any): void => {
   try {
@@ -16,7 +15,7 @@ export const saveUserSession = (session: any): void => {
   }
 };
 
-// Muat sesi pengguna yang dipersistenkan dari MMKV. 
+// Muat sesi pengguna yang dipersistenkan dari MMKV.
 // Mengembalikan objek yang sudah di-parse atau null.
 export const loadUserSession = (): any | null => {
   try {
